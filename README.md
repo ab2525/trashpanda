@@ -126,13 +126,6 @@ Setup: [README-SETUP.md](README-SETUP.md) step 5c.
 
 ## Honest limits
 
-- Command distillation's redaction is pattern-based. It over-redacts on
-  purpose and will still miss a secret that looks like an ordinary word;
-  review `commands/` before syncing a vault anywhere, and keep
-  `.commands/` (the ledger) out of version control
-- The harvester cannot tell your commands from an agent's. Keep agents out
-  of your history (launch them with `HISTFILE=/dev/null`) or pass `--ignore`
-
 - No mid-turn auto-injection ("hunches") — approximated by the tiny injected
   pointer plus relevance-loaded skills, and (v1.1) an enforced search gate
   at tool-call time where hooks are available
@@ -141,6 +134,12 @@ Setup: [README-SETUP.md](README-SETUP.md) step 5c.
 - Vault quality is bounded by distiller discipline — garbage in, greppable
   garbage out. Keep the "durable, shelf-life > 1 week, **no secrets, no
   customer PII**" filter strict
+- Command distillation's redaction is pattern-based. It over-redacts on
+  purpose and will still miss a secret that looks like an ordinary word;
+  review `commands/` before syncing a vault anywhere, and keep
+  `.commands/` (the ledger) out of version control
+- The harvester cannot tell your commands from an agent's. Keep agents out
+  of your history (launch them with `HISTFILE=/dev/null`) or pass `--ignore`
 
 ## Lineage & attribution
 
