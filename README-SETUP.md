@@ -26,6 +26,8 @@ README-vault.md               Vault map + retrieval protocol (becomes the
                               vault's own README.md)
 sop/maintenance-runbook.md    What the cron jobs do, in prose
 scripts/vault_index.py        Index/link-graph builder + orphan detector
+skills/command-distill/       OPTIONAL skill: shell history -> commands/
+scripts/history_harvest.py    Its harvester: redacts, counts, proposes
 templates/                    File skeletons: lesson, incident, state,
                               reference, SOUL snippet, cron prompts
 ```
@@ -79,6 +81,24 @@ templates/                    File skeletons: lesson, incident, state,
    search-dust, and the weekly immune pass turns that data into
    used/wasted/missed judgement. First hook use prompts for consent on a
    TTY; headless runs need `--accept-hooks` or `HERMES_ACCEPT_HOOKS=1`.
+5c. **Optional — command distillation.** Builds `memory-vault/commands/`
+   from your shell history: one recipe per command you would otherwise look
+   up again. Skip this step and nothing reads your history.
+   - Copy `skills/command-distill/` into `$HERMES_HOME/skills/`, and
+     `scripts/history_harvest.py` and `templates/command-template.md` into
+     the vault's `scripts/` and `templates/`.
+   - Look before the agent does:
+     `python scripts/history_harvest.py <vault-root> --dry-run`
+     prints the candidates, redacted, and writes nothing. If a secret
+     survives redaction, add `--ignore=<regex>` to the cron prompt (and
+     open an issue with the pattern, not the secret).
+   - Run it on demand ("distill my shell history") or add Job 3 from
+     `templates/cron-prompts.md`. Cron must run as the user whose history
+     it reads.
+   - If the vault is in git or synced, ignore `.commands/` (the ledger:
+     redacted commands and counts, mode 0600).
+   - Agents that share your shell pollute your history, and the harvester
+     cannot tell them from you. Launch them with `HISTFILE=/dev/null`.
 6. **Lock the doctrine.** Replace the `granted_by:` frontmatter with your
    operator name and date. From that moment the agent refuses to edit
    `doctrine/` without explicit instruction; the immune cron audits that the
