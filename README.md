@@ -41,6 +41,7 @@ immune pass** that audits the corpus for poisoning and drift.
                      │  ├── memory/     lessons & scars   │  ← failures first
                      │  ├── state/      active threads    │  ← hot cache, rewritten
                      │  ├── reference/  external digests  │
+                     │  ├── commands/   shell recipes     │  ← optional skill
                      │  └── INDEX.md    link graph        │
                      └───────┬────────────────────────────┘
                              │ ripgrep → read_file (tier 1)
@@ -105,6 +106,24 @@ Upgrades from community deployment feedback (details in
   threads against their authoritative external sources; drift is a
   contradiction, flagged for a human.
 
+## Optional: command distillation
+
+*"What's the command to upgrade the traefik chart in OUR environment
+again?"* The `command-distill` skill
+([skills/command-distill](skills/command-distill/SKILL.md)) answers that
+from your own shell history. Off until you install it.
+
+- `scripts/history_harvest.py` reads zsh, bash, fish or atuin history,
+  **redacts credentials before the model sees a line**, and keeps counts in
+  a ledger, so a command you run once a month still adds up and a lost or
+  truncated history file loses nothing already harvested.
+- The agent turns the commands worth a lookup (many flags, your namespaces,
+  your values files) into `commands/<tool>-<verb>-<object>.md`: the command,
+  why each flag is what it is here, what varies, and a `danger:` rating.
+- Recall is the vault's ordinary grep. A recipe is never permission to run.
+
+Setup: [README-SETUP.md](README-SETUP.md) step 5c.
+
 ## Honest limits
 
 - No mid-turn auto-injection ("hunches") — approximated by the tiny injected
@@ -115,6 +134,12 @@ Upgrades from community deployment feedback (details in
 - Vault quality is bounded by distiller discipline — garbage in, greppable
   garbage out. Keep the "durable, shelf-life > 1 week, **no secrets, no
   customer PII**" filter strict
+- Command distillation's redaction is pattern-based. It over-redacts on
+  purpose and will still miss a secret that looks like an ordinary word;
+  review `commands/` before syncing a vault anywhere, and keep
+  `.commands/` (the ledger) out of version control
+- The harvester cannot tell your commands from an agent's. Keep agents out
+  of your history (launch them with `HISTFILE=/dev/null`) or pass `--ignore`
 
 ## Lineage & attribution
 

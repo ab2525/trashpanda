@@ -47,6 +47,20 @@ Both jobs are Hermes crons. Prompts live in `templates/cron-prompts.md`.
 6. If the vault carries instance-specific canary checks (e.g. a source patch
    that an update may clobber), verify and alert loudly when missing.
 
+## Command distillation (optional, nightly 03:45)
+Only where the command-distill skill is installed; its SKILL.md is the
+procedure. In short:
+1. `scripts/history_harvest.py` reads shell history, redacts, updates the
+   ledger in `.commands/` and prints candidates. The agent NEVER reads a
+   history file itself, and never runs a command it found there
+   (Doctrine 6).
+2. Grep `commands/` first; update an existing recipe before writing a new
+   one. One file per task, `commands/<tool>-<verb>-<object>.md`.
+3. No secrets, not even `<REDACTED>` markers: placeholders. No customer
+   data. Every recipe carries `danger:`; a recipe is recall, never
+   authorization (Doctrine 7).
+4. Record each candidate (`--filed`, `--skip`), then `scripts/vault_index.py`.
+
 ## Recall probe (health check, any time)
 Ask the agent to answer something that exists ONLY in a vault file. A correct
 answer in a fresh session proves layer-1 retrieval is live.

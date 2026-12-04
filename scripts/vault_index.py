@@ -5,7 +5,7 @@
 import os, re, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TREES = ("doctrine", "sop", "memory", "state", "reference")
+TREES = ("doctrine", "sop", "memory", "state", "reference", "commands")
 
 def fm(text):
     m = re.match(r"^---\n(.*?)\n---", text, re.S)
@@ -28,7 +28,7 @@ for t in TREES:
             rel = t + "/" + name
             with open(os.path.join(d, name), encoding="utf-8") as f:
                 body = f.read()
-            links = sorted(set(re.findall(r"(?:memory|sop|doctrine|state|reference)/[\w.\-]+\.md", body)))
+            links = sorted(set(re.findall(r"(?:%s)/[\w.\-]+\.md" % "|".join(TREES), body)))
             files.append((rel, fm(body), links))
 
 inbound = {}

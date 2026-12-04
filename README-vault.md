@@ -18,6 +18,10 @@ grep first, always.
 - `state/`     — active threads and current facts. The temporal-continuity
                  layer. Rewritten by distillation; nothing deleted.
 - `reference/` — external knowledge digests.
+- `commands/`  — optional (command-distill skill). One recipe per shell
+                 command worth remembering, distilled from the operator's
+                 history. Recall, not authorization: a recipe marked
+                 `danger: mutating|destructive` still needs confirmation.
 
 ## Retrieval protocol (tiered, grep-first)
 1. Ripgrep over this tree on the request's keywords.
